@@ -10,42 +10,79 @@ namespace Arreglos
 {
     internal class Acciones
     {
-        private double[]arrnombres;
-        public void AgregarNombres()
-        {
-            Console.WriteLine("Cuantos nombres vas a agregar?");
-            int numelementos = Convert.ToInt32(Console.ReadLine());
-            arrnombres = new double[numelementos];
+        private double[] numeros;
 
-            for (int i = 0; i < arrnombres.Length; i++)
+        public void AgregarDatos()
+        {
+            Console.Write("¿Cuántos números vas a agregar ");
+            int numElementos = Convert.ToInt32(Console.ReadLine());
+            numeros = new double[numElementos];
+
+            for (int i = 0; i < numeros.Length; i++)
             {
-                Console.WriteLine("Nombre");
-                arrnombres[i] = Convert.ToString();
+                Console.Write($"Número {i + 1}: ");
+                numeros[i] = Convert.ToDouble(Console.ReadLine());
             }
         }
-        public void MosNombre()
+
+        public void MostrarTodos()
         {
-            foreach (var i in arrnombres)
+            Console.WriteLine("Elementos del arreglo:");
+            foreach (var num in numeros)
             {
-                Console.WriteLine($"Nombre´{i}");
+                Console.WriteLine(num);
             }
-
         }
 
-        public double Suma()
+        public double CalcularSuma()
         {
-            return arrnombres.Sum();
-
+            return numeros.Sum();
         }
-        public double Promedio()
+
+        public double CalcularPromedio()
         {
-            return arrnombres.Average();
-        
+            return numeros.Average();
         }
-         
 
+        public double ObtenerMinimo()
+        {
+            return numeros.Min();
+        }
 
+        public double ObtenerMaximo()
+        {
+            return numeros.Max();
+        }
 
+        public double ObtenerPrimero()
+        {
+            return numeros.First();
+        }
+
+        public double ObtenerUltimo()
+        {
+            return numeros.Last();
+        }
+
+        public void Ordenar()
+        {
+            Array.Sort(numeros);
+            Console.WriteLine("Arreglo ordenado de menor a mayor.");
+        }
+
+        public void MostrarReverso()
+        {
+            Console.WriteLine("Arreglo en orden inverso:");
+            for (int i = numeros.Length - 1; i >= 0; i--)
+            {
+                Console.WriteLine(numeros[i]);
+            }
+        }
+
+        public void ContarElementos()
+        {
+            Console.WriteLine($"Número de elementos: {numeros.Length}");
+        }
     }
 
 }
